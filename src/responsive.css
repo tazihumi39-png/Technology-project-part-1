@@ -1,0 +1,658 @@
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+#root,
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-area {
+  width: calc(100% - var(--sidebar));
+  min-width: 0;
+}
+
+.topbar,
+.page-content,
+.page-anim,
+.page-heading,
+.page-actions,
+.fill,
+.panel,
+.stat-card,
+.chart,
+.map-box {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.page-content {
+  width: 100%;
+}
+
+.fill {
+  align-items: stretch;
+}
+
+.fill > * {
+  min-width: 0;
+}
+
+.panel {
+  min-width: 0;
+}
+
+.chart {
+  width: 100%;
+  min-width: 0;
+}
+
+.recharts-responsive-container {
+  min-width: 0 !important;
+}
+
+.info-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.info-box {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 620px;
+}
+
+.map-box {
+  width: 100%;
+  max-width: 100%;
+}
+
+.page-heading h1 {
+  overflow-wrap: anywhere;
+}
+
+.stat-card-button {
+  min-width: 0;
+  width: 100%;
+  cursor: pointer;
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.stat-card-button:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+}
+
+.stat-card-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#forecast-selected-day,
+#uav-altitude-chart,
+#analytics-particles-chart,
+#analytics-weather-chart {
+  scroll-margin-top: 75px;
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .page-content {
+    padding: 18px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fill {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  .grid-dashboard .area-a,
+  .grid-uav .area-a,
+  .grid-analytics .area-a,
+  .grid-forecast .area-a,
+  .grid-history .area-a {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .grid-dashboard .area-b,
+  .grid-dashboard .area-c,
+  .grid-dashboard .area-d,
+  .grid-uav .area-b,
+  .grid-uav .area-c,
+  .grid-analytics .area-b,
+  .grid-analytics .area-c,
+  .grid-forecast .area-b,
+  .grid-forecast .area-c,
+  .grid-history .area-b,
+  .grid-history .area-c {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .grid-map {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .grid-solutions {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+
+  .grid-reports {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 681px) and (max-width: 899px) {
+  .main-area {
+    width: calc(100% - var(--sidebar));
+  }
+
+  .page-content {
+    padding: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fill {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: auto;
+    flex: none;
+    min-height: auto;
+  }
+
+  .fill > .panel {
+    min-height: 250px;
+    margin-bottom: 12px;
+    overflow: visible;
+  }
+
+  .fill .scroll {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .grid-dashboard .area-a,
+  .grid-uav .area-a,
+  .grid-analytics .area-a,
+  .grid-forecast .area-a,
+  .grid-history .area-a {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .grid-map,
+  .grid-two,
+  .grid-solutions,
+  .grid-reports,
+  .replay-grid,
+  .profile-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .check-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart {
+    height: 280px;
+  }
+}
+
+@media (max-width: 680px) {
+  .main-area {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+
+  .topbar {
+    min-height: 56px;
+    height: auto;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .breadcrumb {
+    min-width: 0;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .user-box {
+    margin-left: auto;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .user-box > span {
+    display: none;
+  }
+
+  .logout-btn {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
+  .report-btn {
+    padding: 7px 9px;
+    flex-shrink: 0;
+  }
+
+  .page-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 14px 12px 24px;
+    overflow-x: hidden;
+  }
+
+  .page-anim {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .page-heading {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .page-heading h1 {
+    font-size: 21px;
+    line-height: 1.35;
+  }
+
+  .page-heading p {
+    font-size: 12px;
+  }
+
+  .page-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .stats-grid {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .stat-value {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+  }
+
+  .stat-card p {
+    white-space: normal;
+    overflow: visible;
+  }
+
+  .fill,
+  .grid-dashboard,
+  .grid-uav,
+  .grid-map,
+  .grid-analytics,
+  .grid-forecast,
+  .grid-history,
+  .grid-two,
+  .grid-solutions,
+  .grid-reports,
+  .replay-grid,
+  .profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: auto;
+    gap: 12px;
+    flex: none;
+    min-height: auto;
+  }
+
+  .fill > .panel {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0 0 12px;
+    padding: 14px;
+    overflow: visible;
+  }
+
+  .fill .scroll {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .grid-dashboard .area-a,
+  .grid-dashboard .area-b,
+  .grid-dashboard .area-c,
+  .grid-dashboard .area-d,
+  .grid-uav .area-a,
+  .grid-uav .area-b,
+  .grid-uav .area-c,
+  .grid-analytics .area-a,
+  .grid-analytics .area-b,
+  .grid-analytics .area-c,
+  .grid-forecast .area-a,
+  .grid-forecast .area-b,
+  .grid-forecast .area-c,
+  .grid-history .area-a,
+  .grid-history .area-b,
+  .grid-history .area-c {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .panel {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .panel-heading .chips {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .chart {
+    width: 100%;
+    height: 240px;
+    min-height: 220px;
+  }
+
+  .map-box {
+    height: 280px;
+  }
+
+  .map-point {
+    width: 30px;
+    height: 30px;
+    font-size: 9px;
+  }
+
+  .day-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .forecast-selected-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .wp-row {
+    flex-wrap: wrap;
+  }
+
+  .wp-row input {
+    flex: 1 1 100px;
+    min-width: 0;
+  }
+
+  .check-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .replay-map {
+    height: 280px;
+  }
+
+  .profile-grid .chart {
+    height: 260px;
+  }
+
+  .replay-controls {
+    flex-wrap: wrap;
+  }
+
+  .replay-bar {
+    flex-basis: 100%;
+  }
+
+  .preview-area {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .paper {
+    min-width: 520px;
+  }
+
+  .paper-info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .data-table {
+    min-width: 620px;
+  }
+
+  .info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .account-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .alert-item {
+    flex-wrap: wrap;
+  }
+
+  .stat-modal-backdrop {
+    padding: 10px;
+  }
+
+  .stat-modal {
+    width: 100%;
+    max-height: 90vh;
+  }
+
+  .stat-modal-value-grid,
+  .stat-modal-details-grid .info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 430px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .day-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .forecast-selected-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-box {
+    height: 250px;
+  }
+
+  .page-content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .stat-value {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Authentication page layout */
+
+.auth-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(56, 189, 248, 0.07),
+      transparent 55%
+    ),
+    #07111e;
+}
+
+.auth-page > .auth-card {
+  width: 100%;
+  max-width: 440px;
+  flex: 0 1 440px;
+  margin: 0 auto;
+  padding: 28px;
+  box-sizing: border-box;
+  border-radius: 18px;
+  animation: authAppear 0.5s ease both;
+}
+
+.auth-card .auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 28px;
+}
+
+.auth-card .brand-icon {
+  flex-shrink: 0;
+}
+
+.auth-card .field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.auth-card .field input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.auth-card .primary-btn {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+}
+
+.auth-card .auth-switch {
+  text-align: center;
+  margin: 20px 0 0;
+}
+
+.auth-card .auth-error {
+  color: #f87171;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+@keyframes authAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 680px) {
+  .auth-page {
+    min-height: 100vh;
+    padding: 18px;
+  }
+
+  .auth-page > .auth-card {
+    max-width: 420px;
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-page > .auth-card {
+    padding: 18px 14px;
+  }
+}
